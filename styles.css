@@ -1,0 +1,88 @@
+:root{
+  --bg:#07112b;
+  --card:#0f2748;
+  --accent:#e63946; /* christmas red */
+  --accent-2:#2a9d8f; /* evergreen */
+  --text:#f7f7ff;
+  --muted:#bcd1e6;
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  /* simpler, subtle background */
+  background: linear-gradient(180deg, #0b2038 0%, var(--bg) 100%);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+.container{
+  max-width:980px;
+  margin:32px auto;
+  padding:24px;
+}
+header{
+  text-align:center;
+  margin-bottom:18px;
+}
+header h1{
+  font-size:2rem;
+  margin:0;
+}
+.subtitle{color:var(--muted);margin-top:6px}
+
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.04));
+  border-radius:12px;
+  padding:18px;
+  margin-bottom:16px;
+  box-shadow: 0 8px 24px rgba(2,6,23,0.6), 0 1px 0 rgba(255,255,255,0.02) inset;
+  border:1px solid rgba(255,255,255,0.03);
+}
+
+.form-card h2, .table-card h2{margin-top:0}
+.row{display:flex;flex-direction:column;margin-bottom:12px}
+.row label{font-size:0.9rem;color:var(--muted);margin-bottom:6px}
+input,textarea{
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.04);
+  background: rgba(255,255,255,0.02);
+  color:var(--text);
+  outline:none;
+}
+textarea{min-height:72px;resize:vertical}
+.actions{display:flex;gap:8px;align-items:center}
+.btn{padding:8px 12px;border-radius:8px;border:none;cursor:pointer;background:transparent;color:var(--text);box-shadow:none}
+.btn.primary{background:linear-gradient(90deg,var(--accent),#ff8fab);color:white}
+
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:0.95rem}
+th,td{padding:10px 8px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.03)}
+th{color:var(--muted);font-weight:600}
+tr:nth-child(even){background:linear-gradient(90deg, rgba(255,255,255,0.01), transparent)}
+
+footer{text-align:center;color:var(--muted);margin-top:8px}
+
+/* festive accents */
+header h1::after{
+  content:" 🎄";
+}
+
+.snow{display:none}
+
+/* responsive */
+@media (min-width:760px){
+  .card{display:block}
+  main{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+}
+
+/* small decorative corner holly */
+.container::before{display:none}
+
+/* subtle focus */
+input:focus, textarea:focus{box-shadow:0 0 0 3px rgba(230,57,70,0.06);border-color:rgba(230,57,70,0.9)}
+
+.small-muted{font-size:0.85rem;color:var(--muted)}

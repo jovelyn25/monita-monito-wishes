@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Monita Monito Wishes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Monita Monito Wishes</h1>
+      <p class="subtitle">Add your secret name and wish — everyone can see the list!</p>
+    </header>
+
+    <main>
+      <section class="card form-card">
+        <h2>Add a Wish</h2>
+        <form id="wishForm">
+          <div class="row">
+            <label for="codename">Code / Secret Name</label>
+            <input id="codename" name="codename" required maxlength="40" placeholder="e.g., RedFox" />
+          </div>
+          <div class="row">
+            <label for="wish">Wish</label>
+            <textarea id="wish" name="wish" required maxlength="200" placeholder="Your holiday wish..."></textarea>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn primary">Add Wish</button>
+            <button type="button" id="clearBtn" class="btn">Clear All</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card table-card">
+        <h2>Wishes</h2>
+        <div class="table-wrap">
+          <table id="wishesTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Code Name</th>
+                <th>Wish</th>
+                <th>Added</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- rows injected by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Designed with 🎄 for Monita Monito</p>
+    </footer>
+
+    <div class="snow" aria-hidden="true"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
